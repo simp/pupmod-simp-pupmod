@@ -1,3 +1,8 @@
+* Fri Dec 04 2026 Steven Pritchard <steve@sicura.us> - 13.1.2
+- Allow puppet/systemd 11.x
+- Allow puppetlabs/hocon 3.x
+- Allow puppetlabs/puppet_authorization 2.x
+
 * Mon Nov 23 2026 Steven Pritchard <steve@sicura.us> - 13.1.1
 - Allow simp/iptables 10.x
 

@@ -1,6 +1,6 @@
 {
   "name": "simp-pupmod",
-  "version": "13.1.1",
+  "version": "13.1.2",
   "author": "SIMP Team",
   "summary": "A puppet module to manage puppetserver and puppet agents",
   "license": "Apache-2.0",
@@ -19,7 +19,7 @@
   "dependencies": [
     {
       "name": "puppet/systemd",
-      "version_requirement": ">= 4.0.2 < 11.0.0"
+      "version_requirement": ">= 4.0.2 < 12.0.0"
     },
     {
       "name": "puppetlabs/stdlib",
@@ -31,11 +31,11 @@
     },
     {
       "name": "puppetlabs/puppet_authorization",
-      "version_requirement": ">= 0.2.0 < 2.0.0"
+      "version_requirement": ">= 0.2.0 < 3.0.0"
     },
     {
       "name": "puppetlabs/hocon",
-      "version_requirement": ">= 0.9.3 < 3.0.0"
+      "version_requirement": ">= 0.9.3 < 4.0.0"
     },
     {
       "name": "simp/iptables",
