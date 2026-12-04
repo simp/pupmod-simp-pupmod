@@ -31,7 +31,7 @@
     },
     {
       "name": "puppetlabs/puppet_authorization",
-      "version_requirement": ">= 0.2.0 < 2.0.0"
+      "version_requirement": ">= 0.2.0 < 3.0.0"
     },
     {
       "name": "puppetlabs/hocon",
