@@ -35,7 +35,7 @@
     },
     {
       "name": "puppetlabs/hocon",
-      "version_requirement": ">= 0.9.3 < 3.0.0"
+      "version_requirement": ">= 0.9.3 < 4.0.0"
     },
     {
       "name": "simp/iptables",
