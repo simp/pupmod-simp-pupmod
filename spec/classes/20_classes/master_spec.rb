@@ -316,8 +316,9 @@ describe 'pupmod::master' do
           let(:release) { "https://yum.voxpupuli.org/openvox8-release-el-#{os_facts.dig(:os, :release, :major) || os_facts.dig(:os, 'release', 'major')}.noarch.rpm" }
 
           it { is_expected.to compile.with_all_deps }
-          it { is_expected.to contain_package(release) }
-          it { is_expected.to contain_package('openvox-server').that_requires("Package[#{release}]") }
+          it { is_expected.to contain_package('openvox8-release').with(ensure: 'installed', source: release) }
+          it { is_expected.not_to contain_package(release) }
+          it { is_expected.to contain_package('openvox-server').that_requires('Package[openvox8-release]') }
         end
 
         context 'with pupmod::openvox_rpm_path' do

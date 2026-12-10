@@ -1844,6 +1844,7 @@ The following parameters are available in the `pupmod::master::install` class:
 * [`package_ensure`](#-pupmod--master--install--package_ensure)
 * [`version`](#-pupmod--master--install--version)
 * [`release_package_url`](#-pupmod--master--install--release_package_url)
+* [`release_package_name`](#-pupmod--master--install--release_package_name)
 * [`install_release_package`](#-pupmod--master--install--install_release_package)
 
 ##### <a name="-pupmod--master--install--package_name"></a>`package_name`
@@ -1877,6 +1878,15 @@ Data type: `Stdlib::HTTPUrl`
 The url for the release package to be installed for openvox
 
 Default value: `"${pupmod::openvox_base_url}/openvox${version}-release-el-${facts['os']['release']['major']}.noarch.rpm"`
+
+##### <a name="-pupmod--master--install--release_package_name"></a>`release_package_name`
+
+Data type: `String[1]`
+
+The name of the package that `release_package_url` installs. Puppet uses
+it to check whether the release package is already installed.
+
+Default value: `"openvox${version}-release"`
 
 ##### <a name="-pupmod--master--install--install_release_package"></a>`install_release_package`
 
@@ -2777,3 +2787,4 @@ Alias of `Pattern['^\d+(g|k|m|%)$']`
 puppetserver profiling modes
 
 Alias of `Enum['off', 'api', 'flat', 'graph', 'html', 'json', 'service']`
+

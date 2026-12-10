@@ -22,6 +22,10 @@
 #   `ca_port`, `puppet_server`, `haveged`, `firewall`, `auditd`, `syslog`,
 #   `trusted_nets`, `package_ensure`). They still follow `simp_options`, and
 #   a check here would override a site's `simp_options` value.
+# * `pupmod::master::install::install_release_package`. The release package
+#   is fetched from the internet, which fails on a server that has no route
+#   there, and the server package is already in the repositories that
+#   installed the server.
 # * Settings for obsolete Puppet versions that were removed, not written:
 #   `stringify_facts`, `trusted_server_facts` and `[server] ca`.
 ---
@@ -228,11 +232,6 @@ checks:
     type: puppet-class-parameter
     settings:
       parameter: pupmod::master::service::service_enable
-      value: true
-  simp:defaults.pupmod.master.install.install_release_package:
-    type: puppet-class-parameter
-    settings:
-      parameter: pupmod::master::install::install_release_package
       value: true
   simp:defaults.pupmod.master.base.helper_scripts:
     type: puppet-class-parameter

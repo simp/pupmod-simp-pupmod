@@ -80,19 +80,22 @@ environment's `hiera.yaml`:
 `simp:defaults` is a drop-in restoration of the old behavior, opinionated for
 SIMP sites. It turns the disruptive and destructive behavior back on too:
 the `puppet` service is stopped in favor of the timer, logs and reports are
-purged, the Puppet directories are re-owned, and the openvox release package
-is installed. A site that wants the old behavior but safer enables the
-profile and then overrides individual parameters in its own Hiera, which
-always wins over the profile:
+purged, and the Puppet directories are re-owned. A site that wants the old
+behavior but safer enables the profile and then overrides individual
+parameters in its own Hiera, which always wins over the profile:
 
 ```yaml
 compliance_engine::enforcement:
   - simp:defaults
 pupmod::purge_logs: false
-pupmod::master::install::install_release_package: false
 ```
 
 The profile does not restore:
+
+* `pupmod::master::install::install_release_package`. The openvox release
+  package is fetched from the internet, which fails on a server that has no
+  route there. Set the parameter to `true` on a server that should get the
+  openvox yum repository.
 
 * `pupmod::ca_server`, `pupmod::ca_port`, `pupmod::puppet_server` and
   `pupmod::master::ca_port`. They still default to `simp_options::puppet::*`,

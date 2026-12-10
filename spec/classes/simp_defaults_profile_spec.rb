@@ -195,7 +195,7 @@ describe 'pupmod' do
 
         it 'installs, runs and supports puppetserver as before' do
           is_expected.to contain_package('openvox-server')
-          is_expected.to contain_package("https://yum.voxpupuli.org/openvox8-release-el-#{os_facts[:os][:release][:major]}.noarch.rpm")
+          is_expected.not_to contain_package('openvox8-release')
           is_expected.to contain_service('puppetserver').with(ensure: 'running', enable: true)
           is_expected.to contain_exec('puppetserver_reload')
           is_expected.to contain_file('/usr/local/sbin/puppetserver_clear_environment_cache')
