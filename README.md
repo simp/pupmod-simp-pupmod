@@ -95,7 +95,8 @@ The profile does not restore:
 * `pupmod::master::install::install_release_package`. The openvox release
   package is fetched from the internet, which fails on a server that has no
   route there. Set the parameter to `true` on a server that should get the
-  openvox yum repository.
+  openvox yum repository. It installs `openvox9-release`; set
+  `pupmod::master::install::version` for another major version.
 
 * `pupmod::ca_server`, `pupmod::ca_port`, `pupmod::puppet_server` and
   `pupmod::master::ca_port`. They still default to `simp_options::puppet::*`,

@@ -313,12 +313,42 @@ describe 'pupmod::master' do
       describe 'pupmod::master::install' do
         context 'with install_release_package' do
           let(:hieradata) { 'master_install_release_package' }
-          let(:release) { "https://yum.voxpupuli.org/openvox8-release-el-#{os_facts.dig(:os, :release, :major) || os_facts.dig(:os, 'release', 'major')}.noarch.rpm" }
+          let(:release) { "https://yum.voxpupuli.org/openvox9-release-el-#{os_facts.dig(:os, :release, :major) || os_facts.dig(:os, 'release', 'major')}.noarch.rpm" }
 
           it { is_expected.to compile.with_all_deps }
-          it { is_expected.to contain_package('openvox8-release').with(ensure: 'installed', source: release) }
+          it { is_expected.to contain_package('openvox9-release').with(ensure: 'installed', source: release) }
           it { is_expected.not_to contain_package(release) }
-          it { is_expected.to contain_package('openvox-server').that_requires('Package[openvox8-release]') }
+          it { is_expected.to contain_package('openvox-server').with_ensure('installed').that_requires('Package[openvox9-release]') }
+
+          # The release package has no server version, and dnf ignores `source`
+          # with `latest`, so it is `installed` for every install state.
+          ['latest', '9.3.0'].each do |ensure_value|
+            context "with package_ensure #{ensure_value}" do
+              let(:hieradata) { "master_install_release_package_ensure_#{ensure_value.tr('.', '_')}" }
+
+              it { is_expected.to compile.with_all_deps }
+              it { is_expected.to contain_package('openvox9-release').with(ensure: 'installed', source: release) }
+              it { is_expected.to contain_package('openvox-server').with_ensure(ensure_value).that_requires('Package[openvox9-release]') }
+            end
+          end
+
+          ['absent', 'purged'].each do |ensure_value|
+            context "with package_ensure #{ensure_value}" do
+              let(:hieradata) { "master_install_release_package_ensure_#{ensure_value.tr('.', '_')}" }
+
+              it { is_expected.to compile.with_all_deps }
+              it { is_expected.to contain_package('openvox9-release').with_ensure(ensure_value).without_source }
+              it { is_expected.to contain_package('openvox-server').with_ensure(ensure_value).that_comes_before('Package[openvox9-release]') }
+            end
+          end
+
+          context 'with version 8' do
+            let(:hieradata) { 'master_install_release_package_version_8' }
+
+            it { is_expected.to compile.with_all_deps }
+
+            it { is_expected.to contain_package('openvox8-release').with_source(release.sub('openvox9', 'openvox8')) }
+          end
         end
 
         context 'with pupmod::openvox_rpm_path' do

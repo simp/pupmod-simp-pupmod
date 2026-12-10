@@ -1,10 +1,17 @@
-* Thu Dec 10 2026 Hazel Caballero <hazel@sicura.us> - 13.1.3
+* Thu Dec 10 2026 Hazel Caballero <hazel@sicura.us> - 13.2.0
 - Fixed `pupmod::master::install::install_release_package` never installing the
   openvox release package on a server that can reach `release_package_url`.
   The package resource was named for the URL, and rpm reports a URL it can
   download as installed. The resource is now named by the new
   `release_package_name` parameter, with the URL as its source, and is
-  `installed` whatever `package_ensure` is, unless that is `absent`.
+  `installed` for every `package_ensure` that installs the server package.
+- Added `pupmod::master::install::release_package_name`. When
+  `release_package_url` points at a package with a different name, set both.
+- With `install_release_package`, a `package_ensure` of `absent` or `purged`
+  now removes the release package as well, after the server package.
+- `pupmod::master::install::version` now defaults to `9`, so the release
+  package is `openvox9-release` by default. Set it to `8` for the openvox 8
+  repository.
 - The `simp:defaults` profile no longer sets `install_release_package`. On a
   server with no route to the internet, fetching the release package failed on
   every Puppet run and the server package and its sysconfig settings were
