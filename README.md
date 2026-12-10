@@ -97,6 +97,10 @@ The profile does not restore:
   route there. Set the parameter to `true` on a server that should get the
   openvox yum repository. It installs `openvox9-release`; set
   `pupmod::master::install::version` for another major version.
+  `pupmod::master::install` always installs the server package, so a
+  repository that holds it has to be configured on the server first, by
+  this parameter or by other means (the SIMP ISO carries the package, and
+  the SIMP repository installation guide adds the openvox repository).
 
 * `pupmod::ca_server`, `pupmod::ca_port`, `pupmod::puppet_server` and
   `pupmod::master::ca_port`. They still default to `simp_options::puppet::*`,
