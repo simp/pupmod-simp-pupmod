@@ -32,7 +32,6 @@ profiles:
       # Server: resource gates
       simp:defaults.pupmod.master.service.service_ensure: true
       simp:defaults.pupmod.master.service.service_enable: true
-      simp:defaults.pupmod.master.install.install_release_package: true
       simp:defaults.pupmod.master.base.helper_scripts: true
       simp:defaults.pupmod.master.generate_types.enable: true
       simp:defaults.pupmod.master.reports.purge: true

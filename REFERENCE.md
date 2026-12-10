@@ -1844,6 +1844,7 @@ The following parameters are available in the `pupmod::master::install` class:
 * [`package_ensure`](#-pupmod--master--install--package_ensure)
 * [`version`](#-pupmod--master--install--version)
 * [`release_package_url`](#-pupmod--master--install--release_package_url)
+* [`release_package_name`](#-pupmod--master--install--release_package_name)
 * [`install_release_package`](#-pupmod--master--install--install_release_package)
 
 ##### <a name="-pupmod--master--install--package_name"></a>`package_name`
@@ -1866,17 +1867,31 @@ Default value: `pick(getvar('pupmod::master::package_ensure'), 'installed')`
 
 Data type: `Integer`
 
-The major version of the puppetserver to be installed
+The major version of openvox that the release package is for. It is only
+used in the defaults of `release_package_url` and `release_package_name`.
 
-Default value: `8`
+Default value: `9`
 
 ##### <a name="-pupmod--master--install--release_package_url"></a>`release_package_url`
 
 Data type: `Stdlib::HTTPUrl`
 
-The url for the release package to be installed for openvox
+The url for the release package to be installed for openvox. When this is
+set to a package with a different name, set `release_package_name` to
+that name as well.
 
 Default value: `"${pupmod::openvox_base_url}/openvox${version}-release-el-${facts['os']['release']['major']}.noarch.rpm"`
+
+##### <a name="-pupmod--master--install--release_package_name"></a>`release_package_name`
+
+Data type: `String[1]`
+
+The name of the package that `release_package_url` installs. Puppet uses
+it to check whether the release package is already installed, so it must
+match the package at `release_package_url`. With a name that does not
+match, the package is fetched again on every run.
+
+Default value: `"openvox${version}-release"`
 
 ##### <a name="-pupmod--master--install--install_release_package"></a>`install_release_package`
 
