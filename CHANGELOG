@@ -1,3 +1,7 @@
+* Wed Dec 16 2026 Hazel Caballero <hazel@sicura.us> - 13.2.1
+- The `simp:defaults` profile no longer lists CBC cipher suites in
+  `pupmod::master::ssl_cipher_suites`. TLS 1.2 clients need a GCM suite.
+
 * Thu Dec 10 2026 Hazel Caballero <hazel@sicura.us> - 13.2.0
 - Fixed `pupmod::master::install::install_release_package` never installing the
   openvox release package on a server that can reach `release_package_url`.

@@ -230,6 +230,7 @@ describe 'pupmod' do
           expect(suites).to include('TLS_AES_256_GCM_SHA384', 'TLS_AES_128_GCM_SHA256')
           expect(suites).not_to include('TLS_CHACHA20_POLY1305_SHA256')
           expect(suites).to include('TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384')
+          expect(suites.grep(%r{_CBC_})).to be_empty
           is_expected.to contain_hocon_setting('pupmod::master puppetserver.conf http-client.cipher-suites').with_value(suites)
         end
 
