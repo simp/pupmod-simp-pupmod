@@ -1,3 +1,12 @@
+* Wed Dec 16 2026 Hazel Caballero <hazel@sicura.us> - 13.2.1
+- Fixed puppetserver not starting on a system in FIPS mode when it runs on
+  Java 25. Java 25 ignores `-Dcom.redhat.fips`, so
+  `pupmod::master::sysconfig::java_redhat_fips: false` now also writes
+  `-Dredhat.crypto-policies=false`, and loads the system's crypto policy with
+  `-Djava.security.properties`. `true` and `absent` remove both options.
+- The `simp:defaults` profile no longer lists CBC cipher suites in
+  `pupmod::master::ssl_cipher_suites`. TLS 1.2 clients need a GCM suite.
+
 * Thu Dec 10 2026 Hazel Caballero <hazel@sicura.us> - 13.2.0
 - Fixed `pupmod::master::install::install_release_package` never installing the
   openvox release package on a server that can reach `release_package_url`.

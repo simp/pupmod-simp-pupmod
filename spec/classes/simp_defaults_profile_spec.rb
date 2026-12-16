@@ -230,6 +230,7 @@ describe 'pupmod' do
           expect(suites).to include('TLS_AES_256_GCM_SHA384', 'TLS_AES_128_GCM_SHA256')
           expect(suites).not_to include('TLS_CHACHA20_POLY1305_SHA256')
           expect(suites).to include('TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384')
+          expect(suites.grep(%r{_CBC_})).to be_empty
           is_expected.to contain_hocon_setting('pupmod::master puppetserver.conf http-client.cipher-suites').with_value(suites)
         end
 
@@ -240,6 +241,8 @@ describe 'pupmod' do
           ['JAVA_ARGS', 'JAVA_ARGS_CLI'].each do |setting|
             is_expected.to contain_ini_subsetting("pupmod::master::sysconfig #{setting} -Xmx").with_value(%r{\A\d+m\z})
             is_expected.to contain_ini_subsetting("pupmod::master::sysconfig #{setting} -Dcom.redhat.fips").with_value('=false')
+            is_expected.to contain_ini_subsetting("pupmod::master::sysconfig #{setting} -Dredhat.crypto-policies").with_value('=false')
+            is_expected.to contain_ini_subsetting("pupmod::master::sysconfig #{setting} -Djava.security.properties=/etc/crypto-policies/back-ends/java.config").with_ensure('present')
             is_expected.to contain_ini_subsetting("pupmod::master::sysconfig #{setting} -Djava.io.tmpdir")
               .with_value('=/opt/puppetlabs/puppet/cache/pserver_tmp')
             is_expected.to contain_ini_subsetting("pupmod::master::sysconfig #{setting} -XX:+UseCodeCacheFlushing").with_ensure('present')

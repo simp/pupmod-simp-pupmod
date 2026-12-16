@@ -204,12 +204,24 @@ describe 'pupmod::master::sysconfig' do
           let(:params) { { java_redhat_fips: false } }
 
           it_behaves_like 'a JVM option', '-Dcom.redhat.fips', '=false'
+          it_behaves_like 'a JVM option', '-Dredhat.crypto-policies', '=false'
+          it_behaves_like 'a JVM option', '-Djava.security.properties=/etc/crypto-policies/back-ends/java.config', ''
+        end
+
+        context 'with java_redhat_fips => true' do
+          let(:params) { { java_redhat_fips: true } }
+
+          it_behaves_like 'a JVM option', '-Dcom.redhat.fips', '=true'
+          it_behaves_like 'a JVM option', '-Dredhat.crypto-policies', 'absent'
+          it_behaves_like 'a JVM option', '-Djava.security.properties=/etc/crypto-policies/back-ends/java.config', 'absent'
         end
 
         context "with java_redhat_fips => 'absent'" do
           let(:params) { { java_redhat_fips: 'absent' } }
 
           it_behaves_like 'a JVM option', '-Dcom.redhat.fips', 'absent'
+          it_behaves_like 'a JVM option', '-Dredhat.crypto-policies', 'absent'
+          it_behaves_like 'a JVM option', '-Djava.security.properties=/etc/crypto-policies/back-ends/java.config', 'absent'
         end
 
         context 'with extra_java_args' do

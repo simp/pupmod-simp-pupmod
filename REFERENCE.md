@@ -2345,8 +2345,19 @@ Default value: `undef`
 
 Data type: `Optional[Variant[Boolean, Enum['absent']]]`
 
-Written as ``-Dcom.redhat.fips``. ``false`` stops the Red Hat JVM from
-applying the system's FIPS policy to puppetserver.
+Whether the Red Hat JVM runs puppetserver in FIPS mode when the system is
+in FIPS mode.
+
+* ``false`` takes puppetserver's JVM out of FIPS mode and keeps the
+  system's crypto policy. The regular ``openvox-server`` packages need this
+  to start on a system in FIPS mode. Puppetserver's cryptography then runs
+  outside the system's FIPS-validated modules. Written as
+  ``-Dcom.redhat.fips=false``, which Java 21 reads;
+  ``-Dredhat.crypto-policies=false``, which Java 25 reads instead; and
+  ``-Djava.security.properties=/etc/crypto-policies/back-ends/java.config``,
+  because the Java 25 option turns off the system's crypto policy as well.
+* ``true`` writes ``-Dcom.redhat.fips=true`` and removes the other two.
+* ``'absent'`` removes all three.
 
 Default value: `undef`
 

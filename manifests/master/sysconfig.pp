@@ -82,8 +82,19 @@
 #     ``pupmod::reserved_code_cache()``.
 #
 # @param java_redhat_fips
-#   Written as ``-Dcom.redhat.fips``. ``false`` stops the Red Hat JVM from
-#   applying the system's FIPS policy to puppetserver.
+#   Whether the Red Hat JVM runs puppetserver in FIPS mode when the system is
+#   in FIPS mode.
+#
+#   * ``false`` takes puppetserver's JVM out of FIPS mode and keeps the
+#     system's crypto policy. The regular ``openvox-server`` packages need this
+#     to start on a system in FIPS mode. Puppetserver's cryptography then runs
+#     outside the system's FIPS-validated modules. Written as
+#     ``-Dcom.redhat.fips=false``, which Java 21 reads;
+#     ``-Dredhat.crypto-policies=false``, which Java 25 reads instead; and
+#     ``-Djava.security.properties=/etc/crypto-policies/back-ends/java.config``,
+#     because the Java 25 option turns off the system's crypto policy as well.
+#   * ``true`` writes ``-Dcom.redhat.fips=true`` and removes the other two.
+#   * ``'absent'`` removes all three.
 #
 # @param service_stop_retries
 #   The number of times to attempt to stop the puppetserver process before
@@ -282,6 +293,21 @@ class pupmod::master::sysconfig (
         $memo + { $option[0] => ($option[1] == 'absent').bool2str('absent', "=${option[1]}") }
       }
 
+      # Java 25 ignores com.redhat.fips. Its redhat.crypto-policies option turns
+      # off both FIPS mode and the system's crypto policy, so load the policy
+      # explicitly.
+      $_crypto_policy_java_args = $java_redhat_fips ? {
+        Undef   => {},
+        false   => {
+          '-Dredhat.crypto-policies'                                              => '=false',
+          '-Djava.security.properties=/etc/crypto-policies/back-ends/java.config' => '',
+        },
+        default => {
+          '-Dredhat.crypto-policies'                                              => 'absent',
+          '-Djava.security.properties=/etc/crypto-policies/back-ends/java.config' => 'absent',
+        },
+      }
+
       # The deprecated Array is applied last, so a site's existing data still wins
       $_extra_java_args = $extra_java_args_entries.reduce({}) |$memo, $entry| {
         $memo + { $entry[0] => (pick($entry[1]['ensure'], 'present') == 'absent').bool2str('absent', '') }
@@ -291,7 +317,7 @@ class pupmod::master::sysconfig (
       $_java_args = {
         '-Xms' => $_xms,
         '-Xmx' => $_xmx,
-      } + $_assigned_java_args + $_code_cache_flushing + $_extra_java_args
+      } + $_assigned_java_args + $_crypto_policy_java_args + $_code_cache_flushing + $_extra_java_args
 
       $_java_args_settings = ['JAVA_ARGS', 'JAVA_ARGS_CLI']
 
